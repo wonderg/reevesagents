@@ -14,6 +14,15 @@ The proposal covers host status, attach and detach in both ReevesAgents packages
 
 ## Checks
 
+The offline baseline used Grok `2.0.15` (`f5c6f2a85b5a`, public `1.0.106`) on arm64 macOS.
+
+- Native add, list and user-scoped remove passed for both registration names. Project entries shadowed user entries and survived removal. An unrelated entry also survived.
+- Grok's MCP doctor and tool listing passed against the existing root server with spaces in its launcher paths. Grok found 40 tools by default and 8 with `--tools core`.
+
+The Windows registration used a placeholder command. Native Windows execution and the minimum compatible Grok release remain unverified.
+
+### Future patch
+
 - [ ] `pnpm typecheck`
 - [ ] `pnpm lint`
 - [ ] `pnpm test`
@@ -26,5 +35,3 @@ The proposal covers host status, attach and detach in both ReevesAgents packages
 
 - Target branch: `master`
 - Risk: Grok can have user and project registrations with the same name. Detach must target user scope so the project entry survives.
-
-These checkboxes are for the future patch.

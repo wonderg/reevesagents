@@ -26,14 +26,20 @@ A same-name project registration can shadow a user registration. It can remain v
 3. Extend the existing installers with a Grok host entry and focused list/update handling. Keep other hosts on their existing paths.
 4. Update host tables, CLI help and MCP documentation, including scope precedence.
 5. Run focused tests, root and sibling verification, and installation-matrix checks. Use disposable homes and fake CLIs for deterministic checks.
-6. Validate a trusted Grok release with disposable user/project config. Check native Windows executable and command-shim behavior through the sibling's command runner. Record untested versions and platforms.
+6. Repeat the live Grok checks with the feature patch. Check native Windows executable and command-shim behavior through the sibling's command runner. Record untested versions and platforms.
 7. Review the final patch and replace the draft's unchecked items with actual results before opening a PR against master.
 
 ## Baseline and limits
 
-At upstream commit c144598b21ef0e454271f118fafe5fe64c8e6ecc, the root build passed. The host list omitted Grok, and attach/detach rejected it as an unknown CLI. The existing installer suites passed 38 root tests and 13 sibling tests on macOS. These are baseline results, not feature validation.
+At upstream commit `c144598b21ef0e454271f118fafe5fe64c8e6ecc`, the root build passed. The host list omitted Grok, and attach/detach rejected it as an unknown CLI. The existing installer suites passed 38 root tests and 13 sibling tests on macOS.
 
-Live Grok behavior, native Windows execution and the minimum compatible released Grok version remain unverified. Scoped detach removes a newly added user registration. Restoring a forced replacement requires its previous settings.
+Grok `2.0.15` (`f5c6f2a85b5a`, public `1.0.106`) passed offline checks on arm64 macOS with disposable user and project configs.
+
+- `grok mcp add --scope user` and `grok mcp list --json` registered both names and preserved the launch arguments. Repeating `add` updated the root entry in place.
+- A same-name project entry took precedence for each name. `grok mcp remove <name> --scope user` left the project config byte-for-byte intact and preserved the unrelated user entry.
+- `grok mcp doctor --json reevesagents` completed a stdio handshake with the existing root server. `grok mcp list-tools reevesagents` found 40 tools in full mode and 8 with `--tools core`. Both the executable and entry point paths contained spaces.
+
+The `reevesagents-win` registration used a placeholder command. The Windows launcher, interactive Grok sessions and the minimum compatible Grok release remain unverified. Restoring a forced replacement requires its previous settings.
 
 ## References
 
